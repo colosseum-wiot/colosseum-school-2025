@@ -41,7 +41,7 @@ Repeat Step 1 and compare the results.
 
 ## Start the Wi-Fi nodes
 
-1. For each SRN, navigate to the following directory `cd /root/interactive_scripts` and execute the `tap_setup.sh` script to setup a tap interface for the SRN (see [Traffic Generation](https://colosseumwireless.readthedocs.io/en/latest/radio_api_traffic/traffic_generation.html) for more information on routing traffic in Colosseum): `/root/interactive_scripts/tap_setup.sh`
+1. For each SRN, navigate to the following directory `cd /root/interactive_scripts` and execute the `tap_setup.sh` script to setup a tap interface for the SRN: `/root/interactive_scripts/tap_setup.sh`
 2. For each SRN, execute the `route_setup.sh` file (located in the `/root/interactive_scripts` directory) to setup the routing tables: `/root/interactive_scripts/route_setup.sh <ID of the other SRN>`.
 In each of the SRN, you need to setup the route to the other SRN. The SRN IDs are created by adding 100 to the SRN number assigned to your reservation. As an example, SRN-015 will have ID 115, hence the `tr0` IP address of this node will be 192.168.115.1. In this example, the above command becomes: `/root/interactive_scripts/route_setup.sh 115`.
 3. In each SRN, execute the `modem_start.sh` script to start the Wi-Fi modem: `/root/interactive_scripts/modem_start.sh`.
@@ -54,22 +54,16 @@ If the ping is successful, it means that you have configured your SRNs in the co
 5. Hit `Ctrl+C` to stop the ping in both SRNs.
 
 
-## Start Colosseum Traffic Generator (TGEN)
+## Colosseum Traffic Generator (TGEN)
 
-1. In one of the terminals, execute the following command to start a traffic scenario: `colosseumcli tg start 10090`
-2. This will engage the Colosseum [Traffic Generator (TGEN)](https://colosseumwireless.readthedocs.io/en/latest/radio_api_traffic/traffic_generation.html) and start packet flows between Colosseum and the SRNs of your reservation based on the parameters specified in the traffic scenario (see [Scenarios Summary List](https://colosseumwireless.readthedocs.io/en/latest/scenarios/index.html)). You can check if the traffic scenario is active (and running) by executing the following command: `colosseumcli tg info`
-3. Now you can monitor the packet flow on the `tr0` interface of each SRN by running the following command on each of them: `tcpdump -i tr0`.
-Note that it takes a few minutes (~5 mins) for TGEN to initialize the traffic scenario and start transmitting packets to the SRNs.
-In the container used in this assignment, a correctly-configured SRN will forward the packets to the other SRN through the RF channel emulator.
-A bidirectional transmit/receive flow of packets can be seen in the output of the above tcpdump command:  <br /><br /> ![Wi-Fi TGEN tcpdump example](images/wifi-tgen-example.png)
-
-4. Hit `Ctrl+C` in all four terminals to stop the Wi-Fi applications and the tcpdump.
+The original version of this assignment used the Colosseum traffic generator (`colosseumcli tg start 10090`). The traffic generator has been retired and the `colosseumcli tg` commands no longer work.
+To send more traffic between the two SRNs, run your own traffic tool inside the containers, for example `iperf3` if it is available in the image (see the [cellular assignment](../cellular-assignment/README.md#ip-traffic) for example commands).
+When you are done, hit `Ctrl+C` in all terminals to stop the Wi-Fi applications.
 
 
 ## Clean up
 
-This concludes Colosseum Wi-Fi assignment. After you are done with your experiments, it is good practice to stop the traffic and RF scenarios by running the following command from within one of the SRN containers and to terminate your reservation from the Colosseum portal:
-- `colosseumcli tg stop`
+This concludes Colosseum Wi-Fi assignment. After you are done with your experiments, it is good practice to stop the RF scenario by running the following command from within one of the SRN containers and to terminate your reservation from the Colosseum portal:
 - `colosseumcli rf stop`
 - In all terminals, close your ssh connections by typing: `exit`
 - Access the Colosseum portal and delete your reservation.

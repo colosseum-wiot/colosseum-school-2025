@@ -138,8 +138,7 @@ A complete list of Colosseum scenarios with their corresponding information avai
 
 ## Clean up
 
-This concludes Colosseum Sounding assignment. After you are done with your experiments, it is good practice to stop the traffic and RF scenarios by running the following command from within one of the SRN containers and to terminate your reservation from the Colosseum portal:
-- `colosseumcli tg stop`
+This concludes Colosseum Sounding assignment. After you are done with your experiments, it is good practice to stop the RF scenario by running the following command from within one of the SRN containers and to terminate your reservation from the Colosseum portal:
 - `colosseumcli rf stop`
 - In all terminals, close your ssh connections by typing: `exit`
 - Access the Colosseum portal and delete your reservation.
